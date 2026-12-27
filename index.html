@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>15 Seconds to the Bunker: walk the house</title>
+<meta name="description" content="An ordinary house with a bunker underneath. Walk through it yourself, go down the stairs, cut the house open, sound the siren. Free, right in your browser."><meta name="theme-color" content="#121514">
+<meta property="og:title" content="15 Seconds to the Bunker"><meta property="og:description" content="An ordinary house with a bunker underneath. Walk through it yourself, free, in your browser."><meta property="og:image" content="https://dmtrml.github.io/bunker-house/og.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23e2ad16'/%3E%3Cpath d='M3 8l5-4 5 4v5H3z' fill='%2317181a'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#121514;color:#eef0ec;font:16px/1.4 "Segoe UI",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+#host{position:fixed;inset:0}#host canvas{width:100%;height:100%;display:block;outline:none;cursor:grab}#host canvas:active{cursor:grabbing}body.tiho #host canvas{cursor:none}
+.ui{transition:opacity .3s}body.chisto .ui{opacity:0;pointer-events:none}
+#gde{position:fixed;left:20px;top:16px;font-size:20px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.65);pointer-events:none}
+.pan{scrollbar-width:none}.pan::-webkit-scrollbar{display:none}
+#niz{position:fixed;left:0;right:0;bottom:0;padding:40px 16px calc(14px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:linear-gradient(transparent,rgba(10,13,12,.62));pointer-events:none}body:not(.chisto) #niz button{pointer-events:auto}
+button{font:inherit;font-size:15px;color:#eef0ec;background:rgba(18,22,21,.72);border:1px solid rgba(238,240,236,.28);border-radius:8px;padding:8px 13px;min-height:42px;cursor:pointer;white-space:nowrap;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:hover{background:rgba(52,62,58,.9)}button:focus-visible{outline:2px solid #e2ad16;outline-offset:2px}
+button.gl{background:#e2ad16;border-color:#e2ad16;color:#17181a;font-weight:600}button.gl:hover{background:#f0bd2c}
+#mesta,#help{position:fixed;background:rgba(18,22,21,.93);border:1px solid rgba(238,240,236,.18);border-radius:12px;z-index:4}#mesta[hidden],#help[hidden]{display:none}
+#mesta{left:50%;bottom:72px;transform:translateX(-50%);display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px;width:max-content;max-width:calc(100vw - 20px)}#mesta button{text-align:left;background:none;border-color:transparent}#mesta button:hover{background:rgba(238,240,236,.12)}
+#help{right:16px;top:14px;max-width:350px;padding:14px 16px;font-size:14px}#help p{margin:0 0 6px}#help b{color:#f0bd2c;font-weight:600}#help .mel{margin:10px 0 0;opacity:.78;font-size:13px}#help a{color:#f0bd2c}body:not(.palec) .pal,.palec .mysh{display:none}
+#zakr{position:absolute;right:6px;top:6px;min-height:34px;padding:2px 10px;background:none;border:0;font-size:20px}
+#zast{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;background:#121514;transition:opacity .5s;text-align:center;padding:20px;z-index:9}#zast h1{margin:0;font-size:clamp(28px,5vw,46px);font-weight:650}#zast .pol{width:min(340px,72vw);height:6px;border-radius:3px;background:rgba(238,240,236,.16);overflow:hidden}#zast i{display:block;height:100%;width:0;background:#e2ad16;transition:width .2s}#zast small{opacity:.7;max-width:34em}
+#pods{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 18px;border-radius:12px;background:rgba(18,22,21,.82);font-size:17px;text-align:center;pointer-events:none;transition:opacity .6s;max-width:calc(100vw - 32px)}#pods.net{opacity:0}
+#dzh{position:fixed;left:22px;bottom:92px;width:112px;height:112px;border-radius:50%;border:2px solid rgba(255,255,255,.42);background:rgba(20,21,20,.2);display:none;touch-action:none;z-index:2}#dzh i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:rgba(255,255,255,.62)}.palec #dzh{display:block}body.srez #dzh,body.srez #pods,body.srez #mesta,body.srez #help,.chisto #dzh{display:none!important}
+@media(max-width:760px),(max-height:520px){#gde{left:14px;top:12px;font-size:18px}#niz,#srez .pan{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;touch-action:pan-x;pointer-events:auto!important;padding:26px 12px calc(12px + env(safe-area-inset-bottom))!important}#niz button,#srez .pan button{flex:none}#help{left:10px;right:10px;top:10px;max-width:none}#mesta{bottom:78px}
+#srez .pol{left:10px!important;right:10px!important;top:10px!important;padding:8px 12px!important;font-size:13px!important}#srez .pol b{display:none!important}#srez label{margin-top:4px!important}
+body.pokaz #srez .pan{overflow:visible;flex-wrap:wrap!important}#stk{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;scrollbar-width:none;touch-action:pan-x;position:relative;padding-top:20px}#stk .lin{position:absolute;left:0;top:0;width:100%;flex:none!important;padding:0!important}body.pokaz #stk .lin{position:sticky;min-width:0;width:100%;flex:0 0 0!important}#stp{left:0!important;right:0!important;transform:none!important;max-width:none!important;padding:.4em 1em .9em!important}}
+</style><script src="yaz.js"></script></head><body>
+<div id="host"></div>
+<div id="gde" class="ui" aria-live="polite"></div>
+<div id="dzh" class="ui" aria-hidden="true"><i></i></div>
+<div id="pods" class="ui net"></div>
+<aside id="help" hidden><button id="zakr" aria-label="Close">×</button><div class="mysh">
+<p data-ru="<b>Щёлкните по полу</b>: пойти туда"><b>Click the floor</b>: walk there</p>
+<p data-ru="<b>W A S D</b> или стрелки: идти, <b>Shift</b>: быстрее"><b>W A S D</b> or arrows: walk, <b>Shift</b>: run</p>
+<p data-ru="<b>Мышь</b> с нажатой кнопкой: смотреть, <b>M</b>: без нажатия"><b>Mouse</b> with the button held: look around, <b>M</b>: without holding</p>
+<p data-ru="<b>R</b>: дом в разрезе, <b>B</b>: стройка, <b>V</b>: сирена"><b>R</b>: cut the house open, <b>B</b>: watch it being built, <b>V</b>: sound the siren</p>
+<p data-ru="<b>1–7</b>: места, <b>H</b>: убрать кнопки, <b>F</b>: во весь экран"><b>1–7</b>: places, <b>H</b>: hide the buttons, <b>F</b>: full screen</p>
+</div><div class="pal">
+<p data-ru="<b>Коснитесь пола</b>: пойти туда"><b>Tap the floor</b>: walk there</p>
+<p data-ru="<b>Ведите пальцем</b>: смотреть вокруг"><b>Drag</b>: look around</p>
+<p data-ru="<b>Кружок слева внизу</b>: идти"><b>Circle in the lower left</b>: walk</p>
+</div><p class="mel" data-ru="Дом придуман нами. Это показ, а не проект и не инструкция по безопасности. <a href='authors.html'>Авторы моделей</a>. Другие странные дома: <a href='https://www.youtube.com/@OddEstate' target='_blank' rel='noopener'>Odd Estate</a>">We made this house up. It is a simulation, not a building plan or safety advice. <a href="authors.html">Model authors</a>. More odd houses: <a href="https://www.youtube.com/@OddEstate" target="_blank" rel="noopener">Odd Estate</a></p></aside>
+<nav id="mesta" hidden></nav>
+<div id="niz" class="ui pan"></div>
+<div id="zast"><h1 data-ru="15 секунд до бункера">15 Seconds to the Bunker</h1><div class="pol"><i></i></div><div id="chto" data-ru="Загружаю…">Loading…</div><small data-ru="Внизу под этим домом бункер. Найдёте вход?">There is a bunker under this house. Can you find the way in?</small></div>
+<script>if (RU) { document.documentElement.lang = 'ru'; document.title = '15 секунд до бункера: прогулка по дому'; for (const e of document.querySelectorAll('[data-ru]')) e.innerHTML = e.dataset.ru; }</script>
+<script src="lib/three.min.js"></script><script src="lib/GLTFLoader.js"></script><script src="lib/meshopt_decoder.js"></script>
+<script src="house.js"></script><script src="draw.js"></script><script src="scene.js"></script><script src="mebel.js"></script><script src="progulka.js"></script><script src="bunker.js"></script><script src="kino.js"></script><script src="srez.js"></script><script src="pokaz.js"></script><script src="stroyka.js"></script><script src="trevoga.js"></script>
+<script>
+const $ = s => document.querySelector(s), P = new URLSearchParams(location.search), TEL = matchMedia('(pointer: coarse)').matches; document.body.classList.toggle('palec', TEL);
+(async () => {
+  let W; const chisto = on => document.body.classList.toggle('chisto', on ?? !document.body.classList.contains('chisto'));
+  const TUR = Y('Экскурсия', 'Guided tour'), STOP = Y('Стоп', 'Stop'); let idet = false;
+  try { W = await Walk.start(THREE, $('#host'), { at: P.get('at') || 'gostinaya', step: (f, m) => { $('#zast i').style.width = Math.round(f * 100) + '%'; if (m) $('#chto').textContent = m + '…'; }, onroom: (id, n) => { $('#gde').textContent = n || ''; }, ontur: on => { idet = on; const b = $('#tur'); if (b) b.textContent = on ? STOP : TUR; } }); }
+  catch (e) { console.error(e); $('#chto').textContent = Y('Не открылось. Обновите страницу или откройте на компьютере.', 'It did not open. Refresh the page or try a computer.'); return; }
+  window.walk3d = W; W.K = () => window.kino3d; let srez = null;
+  const razrez = (on, id, now) => { if (!srez) { if (!on) return; srez = window.srez3d = Srez.start(THREE, W, { vyhod: () => razrez(false) }); for (const [n, f] of [[Y('Сирена (V)', 'Siren (V)'), trevozhim], [Y('Стройка (B)', 'Build it (B)'), stroim]]) { const x = Object.assign(document.createElement('button'), { textContent: n, className: 'gl', onclick: () => f() }); srez.vn.pan.prepend(x); } } if (on) W.ekskursiya(false); if (!on) Pokaz.stop(); $('#mesta').hidden = $('#help').hidden = true; srez.vkl(on, id, now); };
+  let stroyka = null; const stroim = () => { razrez(true, 'dom'); stroyka ||= window.stroyka3d = Stroyka.start(THREE, W, srez); stroyka.on ? stroyka.stop(true) : stroyka.start(); };
+  let trevoga = null; const trevozhim = () => { razrez(true, 'dom'); trevoga ||= window.trevoga3d = Trevoga.start(THREE, W, srez); trevoga.on ? trevoga.stop(true) : trevoga.start(); };
+  // подробная картинка жилой комнаты бункера: только для настоящих видеокарт, остальным хватает обычной
+  const gpu = (() => { const g = W.rd.getContext(), e = g.getExtension('WEBGL_debug_renderer_info'); return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : ''; })(), slab = TEL || innerWidth < 760 || /SwiftShader|llvmpipe|Basic Render/i.test(gpu) || /Intel|UHD|Iris|Vega \d|Radeon\(TM\) Graphics/i.test(gpu) && !/Arc/.test(gpu);
+  if (P.get('kino') ? P.get('kino') !== '0' : !slab) Kino.start(THREE, W, '', () => {}).then(k => Pokaz.zanovo(() => { window.kino3d = k; k.set(true); })).catch(e => console.error(e));
+  const fok = () => W.cv.focus({ preventScroll: true }), b = (t, f, c, k = $('#niz')) => { const x = Object.assign(document.createElement('button'), { textContent: t, onclick: () => { f(); fok(); } }); if (c) x.className = c; k.append(x); return x; };
+  const sp = [['gostinaya', 'Гостиная'], ...Bunker.SPOTS.map(s => [s.id, s.n])], mesto = id => { W.ekskursiya(false); W.go(id, true); $('#mesta').hidden = true; };
+  b(Y('Места', 'Places'), () => { $('#mesta').hidden = !$('#mesta').hidden; $('#help').hidden = true; }).id = 'vmesta'; sp.forEach(([id, n]) => b(n, () => mesto(id), '', $('#mesta')));
+  b(TUR, () => { W.ekskursiya(!idet); }).id = 'tur'; b(Y('Разрез (R)', 'Cut it open (R)'), () => razrez(true), 'gl'); b(Y('Стройка (B)', 'Build it (B)'), () => stroim(), 'gl'); b(Y('Сирена (V)', 'Siren (V)'), () => trevozhim(), 'gl');
+  const polno = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(() => {}); if (document.documentElement.requestFullscreen) b(Y('Во весь экран', 'Full screen'), polno);
+  b(Y('Помощь', 'Help'), () => { $('#help').hidden = !$('#help').hidden; $('#mesta').hidden = true; }); $('#zakr').onclick = () => { $('#help').hidden = true; fok(); };
+  addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey) return; if (e.code === 'Escape') $('#mesta').hidden = $('#help').hidden = true; if (e.code === 'KeyH') chisto(); if (e.code === 'KeyF') polno(); if (e.code === 'KeyB') stroim(); if (e.code === 'KeyV') trevozhim(); if (e.code === 'KeyR') razrez(!srez?.on); if (e.code === 'KeyM' && !srez?.on) document.pointerLockElement ? document.exitPointerLock() : W.cv.requestPointerLock()?.catch?.(() => {}); if (e.code === 'KeyT' && !srez?.on) $('#tur').click(); const n = /^Digit([1-7])$/.exec(e.code); if (n && Pokaz.tek) return; if (n && srez?.on) { const q = srez.VIDY[n[1] - 1]; q && srez.vybr(q.id); } else if (n) mesto(sp[n[1] - 1][0]); });
+  W.cv.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') chisto(false); $('#mesta').hidden = true; $('#pods').classList.add('net'); });
+  let t = 0; addEventListener('mousemove', () => { document.body.classList.remove('tiho'); clearTimeout(t); t = setTimeout(() => document.body.classList.contains('chisto') && document.body.classList.add('tiho'), 1200); });
+  // кружок для пальца: вверх и вниз идти, в стороны шагать боком
+  { const d = $('#dzh'), k = d.firstElementChild; let p = null; const kl = (x, y) => { W.hold('f', y < -.3); W.hold('b', y > .3); W.hold('r', x > .38); W.hold('l', x < -.38); W.me.run = Math.hypot(x, y) > .92; k.style.transform = `translate(${x * 34}px,${y * 34}px)`; }, dv = e => { const r = d.getBoundingClientRect(); let x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1; const n = Math.max(1, Math.hypot(x, y)); kl(x / n, y / n); };
+    d.addEventListener('pointerdown', e => { p = e.pointerId; d.setPointerCapture(p); $('#pods').classList.add('net'); dv(e); }); d.addEventListener('pointermove', e => e.pointerId === p && dv(e)); const net = e => { if (e.pointerId !== p) return; p = null; for (const q of 'fblr') W.hold(q, false); W.me.run = false; k.style.transform = ''; }; d.addEventListener('pointerup', net); d.addEventListener('pointercancel', net); }
+  $('#zast').style.opacity = 0; setTimeout(() => $('#zast').remove(), 520); fok(); $('#pods').textContent = TEL ? Y('Коснитесь пола, чтобы идти. Ведите пальцем, чтобы смотреть', 'Tap the floor to walk. Drag to look around') : Y('Щёлкните по полу, чтобы идти. Ведите мышью, чтобы смотреть', 'Click the floor to walk. Drag to look around'); $('#pods').classList.remove('net'); setTimeout(() => $('#pods').classList.add('net'), 7000);
+  if (P.get('srez') !== null) razrez(true, P.get('srez') || 'dom'); if (P.get('stroyka') !== null) stroim(); if (P.get('trevoga') !== null) trevozhim();
+})();
+</script></body></html>
